@@ -49,9 +49,15 @@
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" --names='server,queue,vite'"
         ],
-        "test": [
-            "@php artisan config:clear --ansi",
-            "@php artisan test"
+        "lint": "pint",
+        "rector":"rector",
+        "test:lint": "pint --test",
+        "test:rector": "rector process --dry-run",
+        "test:pest": "pest --parallel --compact",
+        "test":[
+            "@test:lint",
+            "@test:rector",
+            "@test:pest"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
