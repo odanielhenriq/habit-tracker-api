@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace Database\Factories;
 
 use App\Models\User;
@@ -17,7 +19,6 @@ class HabitFactory extends Factory
      */
     public function definition(): array
     {
-
         $habits = [
             'Acordar cedo',
             'Arrumar a cama',
@@ -46,12 +47,10 @@ class HabitFactory extends Factory
             'Backup de arquivos',
         ];
 
-
-
         return [
             'user_id' => User::factory(),
-            'uuid'=>fake()->uuid(),
-            'title' => fake()->randomElement($habits),
+            'uuid'    => fake()->uuid(),
+            'title'   => fake()->randomElement($habits),
         ];
     }
 }
